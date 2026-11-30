@@ -5,7 +5,7 @@ import type {
 import { ActionDiv, type ActionProps } from "./ActionDiv";
 import { Tooltip } from "react-tooltip";
 import type { errors as _, edit_page } from "../../src/content";
-import { useEffect, useState, useMemo, useRef, useCallback } from "react";
+import { useEffect, useState, useMemo, useRef, useCallback, lazy, Suspense } from "react";
 import { Loader } from "./Loader";
 import {
   analyzePDF,
@@ -17,7 +17,11 @@ import {
 } from "../../src/utils";
 import { useDispatch, useSelector } from "react-redux";
 import { setField, type ToolState } from "../../src/store";
-import { LanguageSelect } from "../LanguageSelect";
+// The OCR language picker (react-select) only shows for scanned PDFs, so it
+// loads on demand instead of with the page.
+const LanguageSelect = lazy(() =>
+  import("../LanguageSelect").then((m) => ({ default: m.LanguageSelect })),
+);
 
 type OmitFileName<T extends ActionProps> = Omit<T, "fileName">;
 
@@ -197,7 +201,9 @@ const FileCard = ({
         <Tooltip id={`item-tooltip-${index}`} />
       </bdi>
       {isScanned ? (
-        <LanguageSelect {...languageSelectProps} fileName={file.name} />
+        <Suspense fallback={null}>
+          <LanguageSelect {...languageSelectProps} fileName={file.name} />
+        </Suspense>
       ) : null}
       <ActionDiv
         extension={extension}

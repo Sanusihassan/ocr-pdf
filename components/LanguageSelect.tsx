@@ -184,6 +184,8 @@ export const LanguageSelect: React.FC<LanguageSelectProps> = ({
       )}
 
       <Select
+        instanceId="ocr-languages"
+        aria-label={content.placeholder}
         isMulti
         name="languages"
         options={languageOptions}

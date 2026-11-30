@@ -6,7 +6,6 @@ import { useFileStore } from "../../src/file-store";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchSubscriptionStatus } from "fetch-subscription-status";
 import { setField, type ToolState } from "../../src/store";
-import * as pdfjsLib from "pdfjs-dist";
 import {
   ACCEPTED,
   calculatePages,

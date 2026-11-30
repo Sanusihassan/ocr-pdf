@@ -13,6 +13,7 @@ import OcrVideo from "../partials/OcrVideo.astro";
 import Faq from "../../components/Faq.astro";
 import ToolGuide from "../../components/ToolGuide.astro";
 import { faqs } from "../content/faq";
+import EarlyDrop from "../../components/EarlyDrop.astro";
 import BaseLayout from "../partials/BaseLayout.astro";
 import { ToolWrapper } from "../../components/ToolWrapper";
 
@@ -79,6 +80,8 @@ const faqItems = faq?.items[item.to];
     />
     <link rel="canonical" href={`https://www.pdfequips.com${item.to}`} />
   </Fragment>
+
+  <EarlyDrop dropText={tools.drop_files} loadingText={edit_page.loader_text} />
 
   <ToolWrapper
     client:load
