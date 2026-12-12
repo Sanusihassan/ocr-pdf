@@ -1,4 +1,5 @@
 import { Provider as ReduxProvider } from "react-redux";
+import type { ReactNode } from "react";
 import { configureStore } from "@reduxjs/toolkit";
 import toolReducer from "../src/store";
 import { Tool as ToolComponent, type ToolProps } from "./Tool";
@@ -30,17 +31,20 @@ type ToolWrapperProps = ToolProps & {
   seoTitle: string;
   to: string;
   adBlockerContent: adBlockerContentType;
+  /** Astro slot="video": the walkthrough, shown right under the tool */
+  video?: ReactNode;
 };
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 
 export function ToolWrapper(props: ToolWrapperProps) {
-  const { features, seoTitle, to, howTo, adBlockerContent, lang } = props;
+  const { features, seoTitle, to, howTo, adBlockerContent, lang, video } = props;
   const reduxStore = getStore();
   return (
     <ReduxProvider store={reduxStore}>
       <ToolComponent {...props} />
+      {video}
       <div className="container">
         <HowTo howTo={howTo} alt={seoTitle} imgSrc={to.replace("/", "")} />
       </div>

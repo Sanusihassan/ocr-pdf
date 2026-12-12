@@ -98,8 +98,9 @@ const faqItems = faq?.items[item.to];
     seoTitle={item.title}
     to={currentRoute}
     adBlockerContent={adBlockerContent}
-  />
-  <OcrVideo lang={lang} />
+  >
+    <OcrVideo slot="video" lang={lang} />
+  </ToolWrapper>
   <ToolGuide to={currentRoute} lang={lang} />
   {faq && faqItems && <Faq title={faq.title} items={faqItems} />}
 </BaseLayout>
